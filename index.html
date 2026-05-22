@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lynwood & Co | Australian Café | Cotswolds, UK</title>
+<meta name="description" content="Lynwood & Co brings the down-to-earth coffee culture of Sydney to the Cotswolds. Speciality coffee, sourdough, smashed avo and honest food across 9 Cotswold locations since 2015.">
+<meta property="og:title" content="Lynwood & Co | Australian Café | Cotswolds">
+<meta property="og:description" content="Sydney coffee culture, Cotswolds charm. Speciality flat whites, sourdough melts, smashed avocado and more. 9 locations across the Cotswolds.">
+<meta property="og:image" content="https://media.base44.com/images/public/6a0c1534017166f536b1ac32/5a95a9063_generated_image.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Lynwood & Co",
+  "description": "Australian-inspired café chain bringing Sydney coffee culture to the Cotswolds since 2015. Speciality coffee, sourdough, honest food across 9 locations.",
+  "url": "https://www.lynwoodandco.com",
+  "email": "contact@lynwoodandco.com",
+  "servesCuisine": ["Australian", "Cafe", "Brunch", "Coffee"],
+  "priceRange": "££",
+  "numberOfLocations": 9,
+  "foundingDate": "2015"
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --terra: #B86F3A;
+    --terra-light: #D4956A;
+    --terra-pale: #F5EBE0;
+    --sage: #6B9B7A;
+    --sage-light: #A0C4AD;
+    --cream: #FDFAF5;
+    --warm: #F8F3EB;
+    --dark: #1C1810;
+    --dark2: #2A2218;
+    --text: #3D3329;
+    --text-light: #7A6A58;
+    --stone: #E8E0D5;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 5vw; display: flex; align-items: center; justify-content: space-between;
+    height: 72px; background: rgba(253,250,245,0.93); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(184,111,58,0.12); transition: all 0.3s;
+  }
+  nav.scrolled { height: 60px; }
+  .nav-logo { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; font-weight: 700; color: var(--dark); letter-spacing: 0.04em; }
+  .nav-logo span { color: var(--terra); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--terra); }
+  .nav-cta { background: var(--terra); color: #fff; border: none; padding: 10px 22px; border-radius: 30px; font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .nav-cta:hover { background: #965529; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero { min-height: 100vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://media.base44.com/images/public/6a0c1534017166f536b1ac32/5a95a9063_generated_image.png');
+    background-size: cover; background-position: center;
+    transform: scale(1.04); transition: transform 8s ease-out;
+  }
+  .hero-bg.loaded { transform: scale(1); }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(28,24,16,0.82) 40%, rgba(28,24,16,0.3) 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 7vw; max-width: 700px; }
+
+  .hero-origin {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(184,111,58,0.18); border: 1px solid rgba(212,149,106,0.4);
+    color: var(--terra-light); font-size: 0.76rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 16px; border-radius: 30px;
+    margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+    font-weight: 700; color: #fff; line-height: 1.05; letter-spacing: -0.5px;
+    margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero-h1 em { font-style: italic; color: var(--terra-light); }
+  .hero-sub { color: rgba(255,255,255,0.76); font-size: 1.05rem; line-height: 1.75; max-width: 500px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.9s ease 0.7s forwards; }
+  .hero-pills { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.9s ease 0.85s forwards; }
+  .hero-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); font-size: 0.78rem; padding: 6px 14px; border-radius: 20px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s ease 1s forwards; }
+  .btn-terra { background: var(--terra); color: #fff; border: none; padding: 14px 30px; border-radius: 40px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-terra:hover { background: #965529; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,111,58,0.4); }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.45); padding: 14px 30px; border-radius: 40px; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* LOCATIONS STRIP */
+  .locs-strip { background: var(--dark); padding: 2rem 6vw; overflow-x: auto; }
+  .locs-inner { display: flex; gap: 2.5rem; align-items: center; white-space: nowrap; min-width: max-content; }
+  .locs-label { color: rgba(255,255,255,0.35); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; flex-shrink: 0; }
+  .locs-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.12); }
+  .loc-pill { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.7); font-size: 0.82rem; font-weight: 500; }
+  .loc-dot { width: 6px; height: 6px; background: var(--terra); border-radius: 50%; flex-shrink: 0; }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 6vw; }
+  .section-tag { font-size: 0.73rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); margin-bottom: 0.8rem; }
+  .section-h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: var(--dark); line-height: 1.15; }
+  .section-h2 em { font-style: italic; color: var(--terra); }
+  .section-body { font-size: 1rem; color: var(--text-light); line-height: 1.85; margin-top: 1rem; max-width: 540px; }
+
+  /* STORY SPLIT */
+  .story { background: var(--cream); }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .story-img { border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; position: relative; }
+  .story-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
+  .story-img:hover img { transform: scale(1.04); }
+  .story-flag {
+    position: absolute; top: 2rem; left: 2rem;
+    background: rgba(253,250,245,0.95); backdrop-filter: blur(8px);
+    border-radius: 14px; padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .story-flag-flag { font-size: 1.8rem; }
+  .story-flag-text strong { display: block; font-size: 0.85rem; color: var(--dark); font-weight: 700; }
+  .story-flag-text span { font-size: 0.75rem; color: var(--text-light); }
+  .story-year-badge {
+    position: absolute; bottom: 2rem; right: -1rem;
+    background: var(--terra); color: #fff;
+    border-radius: 16px; padding: 1.2rem 1.4rem; text-align: center;
+    font-family: 'Libre Baskerville', serif; box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  }
+  .story-year-badge .year { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+  .story-year-badge .year-label { font-size: 0.72rem; font-style: italic; opacity: 0.85; margin-top: 2px; }
+  .story-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3rem; }
+  .story-stat { background: var(--terra-pale); border-radius: 14px; padding: 1.3rem; border-top: 3px solid var(--terra); }
+  .story-stat-num { font-family: 'Libre Baskerville', serif; font-size: 1.8rem; font-weight: 700; color: var(--dark); }
+  .story-stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 3px; }
+
+  /* MENU FEATURE */
+  .menu-sec { background: var(--warm); }
+  .menu-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+  .menu-items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .menu-item-card {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05); transition: all 0.3s;
+  }
+  .menu-item-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .menu-item-img { aspect-ratio: 1; overflow: hidden; }
+  .menu-item-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .menu-item-card:hover .menu-item-img img { transform: scale(1.06); }
+  .menu-item-body { padding: 1.2rem; }
+  .menu-item-cat { font-size: 0.68rem; font-weight: 700; color: var(--terra); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .menu-item-name { font-family: 'Libre Baskerville', serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.3rem; }
+  .menu-item-desc { font-size: 0.78rem; color: var(--text-light); line-height: 1.55; }
+
+  /* SIGNATURE DISHES */
+  .signature { background: var(--dark2); color: #fff; }
+  .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 55vh; }
+  .sig-img { overflow: hidden; }
+  .sig-img img { width: 100%; height: 100%; object-fit: cover; }
+  .sig-content { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem; }
+  .sig-content .section-h2 { color: #fff; }
+  .sig-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0; }
+  .sig-dish {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    cursor: default; transition: all 0.2s;
+  }
+  .sig-dish:last-child { border-bottom: none; }
+  .sig-dish:hover { padding-left: 6px; }
+  .sig-dish-num { font-family: 'Libre Baskerville', serif; font-size: 0.7rem; color: var(--terra-light); font-style: italic; min-width: 22px; }
+  .sig-dish-name { font-weight: 600; color: #fff; font-size: 0.95rem; }
+  .sig-dish-desc { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+  .sig-dish-right { margin-left: auto; }
+  .sig-dish-tag { font-size: 0.68rem; background: rgba(184,111,58,0.2); color: var(--terra-light); border: 1px solid rgba(184,111,58,0.3); padding: 3px 8px; border-radius: 20px; font-weight: 600; }
+
+  /* COFFEE FEATURE */
+  .coffee-sec { background: var(--terra-pale); }
+  .coffee-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; }
+  .coffee-img { border-radius: 20px; overflow: hidden; aspect-ratio: 1; }
+  .coffee-img img { width: 100%; height: 100%; object-fit: cover; }
+  .coffee-beans { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .coffee-bean-card { background: #fff; border-radius: 14px; padding: 1.2rem; border-left: 3px solid var(--terra); }
+  .coffee-bean-name { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+  .coffee-bean-origin { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+
+  /* LOCATIONS FULL */
+  .locations-sec { background: var(--cream); }
+  .locations-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .locations-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .loc-card {
+    background: #fff; border-radius: 18px; padding: 1.8rem;
+    border: 1px solid var(--stone); transition: all 0.3s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .loc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--terra); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .loc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .loc-card:hover::before { transform: scaleX(1); }
+  .loc-name { font-family: 'Libre Baskerville', serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+  .loc-hours { font-size: 0.78rem; color: var(--text-light); line-height: 1.6; }
+  .loc-phone { font-size: 0.8rem; color: var(--terra); font-weight: 600; margin-top: 0.6rem; }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--terra) 0%, #7A4020 100%);
+    padding: 7rem 6vw; text-align: center; color: #fff;
+  }
+  .cta-section h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
+  .cta-section p { font-size: 1rem; opacity: 0.88; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .btn-white { background: #fff; color: var(--terra); border: none; padding: 14px 30px; border-radius: 40px; font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: all 0.2s; margin: 0 0.4rem; }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-outline-w { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.5); padding: 14px 30px; border-radius: 40px; font-size: 0.92rem; cursor: pointer; transition: all 0.2s; margin: 0 0.4rem; }
+  .btn-outline-w:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 5rem 6vw 2.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+  .footer-brand .nav-logo { font-size: 1.4rem; margin-bottom: 1rem; display: block; }
+  .footer-brand p { font-size: 0.86rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { color: #fff; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .footer-col a { display: block; color: rgba(255,255,255,0.5); font-size: 0.84rem; text-decoration: none; margin-bottom: 0.6rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--terra-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; }
+  .footer-wdg { color: rgba(255,255,255,0.25); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    .story-grid, .signature-grid, .coffee-grid, .menu-header, .footer-grid { grid-template-columns: 1fr; }
+    .menu-items-grid, .locations-grid { grid-template-columns: 1fr 1fr; }
+    .story-year-badge { right: 0.5rem; }
+    nav .nav-links { display: none; }
+    .sig-img { height: 280px; }
+  }
+  @media (max-width: 600px) {
+    .menu-items-grid { grid-template-columns: 1fr; }
+    .locations-grid { grid-template-columns: 1fr; }
+    .coffee-beans { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">Lynwood <span>&amp; Co</span></div>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu-sec">The Menu</a></li>
+    <li><a href="#signature">Signature Dishes</a></li>
+    <li><a href="#coffee-sec">Coffee</a></li>
+    <li><a href="#locations-sec">Find Us</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('locations-sec').scrollIntoView({behavior:'smooth'})">Find a Café</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-origin">🇦🇺 Sydney coffee culture · Cotswolds heart</div>
+    <h1 class="hero-h1">Honest food.<br><em>Brilliant coffee.</em><br>Since 2015.</h1>
+    <p class="hero-sub">We brought the relaxed, generous café culture of Sydney to the Cotswolds over a decade ago. Nine locations later, the values haven't changed: good coffee, honest food and a warm welcome for everyone.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">☕ Speciality Coffee</span>
+      <span class="hero-pill">🥑 Smashed Avocado</span>
+      <span class="hero-pill">🍞 Sourdough Melts</span>
+      <span class="hero-pill">🌱 Organic &amp; Local</span>
+      <span class="hero-pill">📍 9 Cotswold Locations</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-terra" onclick="document.getElementById('menu-sec').scrollIntoView({behavior:'smooth'})">Explore the Menu</button>
+      <button class="btn-ghost" onclick="document.getElementById('locations-sec').scrollIntoView({behavior:'smooth'})">Find Your Nearest</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS STRIP -->
+<div class="locs-strip">
+  <div class="locs-inner">
+    <div class="locs-label">Our Cafés</div>
+    <div class="locs-divider"></div>
+    <span class="loc-pill"><span class="loc-dot"></span> Moreton-in-Marsh</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Northleach</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Witney</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Cirencester</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Fairford</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Lechlade</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Bampton</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Burford</span>
+    <span class="loc-pill"><span class="loc-dot"></span> Carterton</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="reveal">
+      <div class="story-img">
+        <img src="https://media.base44.com/images/public/6a0c1534017166f536b1ac32/5a95a9063_generated_image.png" alt="Lynwood & Co café">
+        <div class="story-flag">
+          <div class="story-flag-flag">🇦🇺</div>
+          <div class="story-flag-text">
+            <strong>Born in Sydney</strong>
+            <span>Raised in the Cotswolds</span>
+          </div>
+        </div>
+        <div class="story-year-badge">
+          <div class="year">2015</div>
+          <div class="year-label">est. Lechlade</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-h2">Cotswold towns.<br><em>Sydney soul.</em></h2>
+      <p class="section-body">The Lynwood &amp; Co name has been a staple of Australian artisan preserves and family food culture for over 20 years. In January 2015, we opened our first UK café in Lechlade — and the locals took to it immediately.</p>
+      <p class="section-body" style="margin-top:1rem;">We serve down-to-earth, generous food with health at its heart. Organic where possible, locally sourced from surrounding Cotswold farms, and always made with the same care we'd give food at home.</p>
+      <div class="story-stats">
+        <div class="story-stat reveal reveal-delay-1">
+          <div class="story-stat-num">9</div>
+          <div class="story-stat-label">Café locations across the Cotswolds</div>
+        </div>
+        <div class="story-stat reveal reveal-delay-2">
+          <div class="story-stat-num">11+</div>
+          <div class="story-stat-label">Years serving the Cotswolds</div>
+        </div>
+        <div class="story-stat reveal reveal-delay-3">
+          <div class="story-stat-num">100%</div>
+          <div class="story-stat-label">Independent, family-oriented</div>
+        </div>
+        <div class="story-stat reveal">
+          <div class="story-stat-num">Daily</div>
+          <div class="story-stat-label">Fresh food from local suppliers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu-sec">
+  <div class="menu-header">
+    <div>
+      <div class="section-tag">The Menu</div>
+      <h2 class="section-h2 reveal">Honest food. <em>No shortcuts.</em></h2>
+    </div>
+    <p class="section-body reveal reveal-delay-1">Packed with flavour and made with care. Our menu is built around proper ingredients — organic, local, seasonal. The kind of food that leaves you feeling good.</p>
+  </div>
+  <div class="menu-items-grid">
+    <div class="menu-item-card reveal">
+      <div class="menu-item-img"><img src="https://media.base44.com/images/public/6a0c1534017166f536b1ac32/5a95a9063_generated_image.png" alt="Smashed Avo"></div>
+      <div class="menu-item-body">
+        <div class="menu-item-cat">All-Day Brunch</div>
+        <div class="menu-item-name">Smashed Avocado Toast</div>
+        <div class="menu-item-desc">Sourdough, smashed avo, chilli flakes, micro herbs, squeeze of lime — with optional poached egg</div>
+      </div>
+    </div>
+    <div class="menu-item-card reveal reveal-delay-1">
+      <div class="menu-item-img"><img src="https://media.base44.com/images/public/6a0c1534017166f536b1ac32/ad8c9b75b_generated_image.png" alt="Sourdough Melt"></div>
+      <div class="menu-item-body">
+        <div class="menu-item-cat">Signature</div>
+        <div class="menu-item-name">Applewood Sourdough Melt</div>
+        <div class="menu-item-desc">Applewood smoked cheddar, salami and sweet pepper on toasted sourdough — a Lynwood classic</div>
+      </div>
+    </div>
+    <div class="menu-item-card reveal reveal-delay-2">
+      <div class="menu-item-img"><img src="https://media.base44.com/images/public/6a0c1534017166f536b1ac32/dddb9c62a_generated_image.png" alt="Coffee"></div>
+      <div class="menu-item-body">
+        <div class="menu-item-cat">Speciality Coffee</div>
+        <div class="menu-item-name">Signature Flat White</div>
+        <div class="menu-item-desc">Double ristretto, perfectly microfoamed milk, served in our signature Lynwood cup. Also available oat or almond</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISHES -->
+<section class="signature" id="signature" style="padding:0;">
+  <div class="signature-grid">
+    <div class="sig-img">
+      <img src="https://media.base44.com/images/public/6a0c1534017166f536b1ac32/ad8c9b75b_generated_image.png" alt="Lynwood & Co food">
+    </div>
+    <div class="sig-content">
+      <div class="section-tag" style="color:var(--terra-light);">What to Order</div>
+      <h2 class="section-h2 reveal">The dishes <em>everyone talks about</em></h2>
+      <div class="sig-list reveal reveal-delay-1">
+        <div class="sig-dish">
+          <div class="sig-dish-num">01</div>
+          <div>
+            <div class="sig-dish-name">Applewood Smoked Cheddar &amp; Salami Melt</div>
+            <div class="sig-dish-desc">The dish that built our reputation. Sourdough, smoked cheddar, salami, sweet pepper relish.</div>
+          </div>
+          <div class="sig-dish-right"><span class="sig-dish-tag">Signature</span></div>
+        </div>
+        <div class="sig-dish">
+          <div class="sig-dish-num">02</div>
+          <div>
+            <div class="sig-dish-name">Smashed Avo on Sourdough</div>
+            <div class="sig-dish-desc">The brunch classic, done properly. Organic smashed avocado, chilli, lime, seeds.</div>
+          </div>
+          <div class="sig-dish-right"><span class="sig-dish-tag">Brunch</span></div>
+        </div>
+        <div class="sig-dish">
+          <div class="sig-dish-num">03</div>
+          <div>
+            <div class="sig-dish-name">Scrambled Eggs on Toast</div>
+            <div class="sig-dish-desc">Free-range eggs, slow scrambled, on thick-cut sourdough. Simple. Perfect.</div>
+          </div>
+          <div class="sig-dish-right"><span class="sig-dish-tag">Breakfast</span></div>
+        </div>
+        <div class="sig-dish">
+          <div class="sig-dish-num">04</div>
+          <div>
+            <div class="sig-dish-name">Seasonal Soup &amp; Sourdough</div>
+            <div class="sig-dish-desc">House-made daily soup with thick sourdough. Changes with the season and local harvest.</div>
+          </div>
+          <div class="sig-dish-right"><span class="sig-dish-tag">Lunch</span></div>
+        </div>
+        <div class="sig-dish">
+          <div class="sig-dish-num">05</div>
+          <div>
+            <div class="sig-dish-name">Iced Coffee</div>
+            <div class="sig-dish-desc">Cold espresso, milk, vanilla syrup, ice. Strawberry or pistachio matcha also available.</div>
+          </div>
+          <div class="sig-dish-right"><span class="sig-dish-tag">Cold Drinks</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COFFEE -->
+<section class="coffee-sec" id="coffee-sec">
+  <div class="coffee-grid">
+    <div class="reveal">
+      <div class="section-tag">Speciality Coffee</div>
+      <h2 class="section-h2">Coffee is <em>everything</em> to us</h2>
+      <p class="section-body">We've sourced and served speciality coffee since day one. Every cup starts with ethically sourced, seasonal beans — roasted for us by some of the best roasters in the UK.</p>
+      <p class="section-body" style="margin-top:1rem;">Our baristas are trained to extract the best from every shot. Whether it's a precise flat white or a slow batch filter, we take it seriously.</p>
+      <div class="coffee-beans reveal reveal-delay-2">
+        <div class="coffee-bean-card">
+          <div class="coffee-bean-name">Espresso Blend</div>
+          <div class="coffee-bean-origin">Rich, chocolatey, balanced — for flat whites, lattes and cappuccinos</div>
+        </div>
+        <div class="coffee-bean-card">
+          <div class="coffee-bean-name">Seasonal Filter</div>
+          <div class="coffee-bean-origin">Single-origin, light roast. Changes with the harvest season.</div>
+        </div>
+        <div class="coffee-bean-card">
+          <div class="coffee-bean-name">Cold Drinks Range</div>
+          <div class="coffee-bean-origin">Iced coffee, strawberry matcha, pistachio matcha and cold brew</div>
+        </div>
+        <div class="coffee-bean-card">
+          <div class="coffee-bean-name">Milk Alternatives</div>
+          <div class="coffee-bean-origin">Oat, almond, soy and coconut — no extra charge at all locations</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="coffee-img">
+        <img src="https://media.base44.com/images/public/6a0c1534017166f536b1ac32/dddb9c62a_generated_image.png" alt="Lynwood coffee">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations-sec" id="locations-sec">
+  <div class="locations-header">
+    <div>
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-h2 reveal">Nine towns. <em>One family.</em></h2>
+    </div>
+    <button class="btn-terra reveal">Get Directions</button>
+  </div>
+  <div class="locations-grid">
+    <div class="loc-card reveal">
+      <div class="loc-name">Moreton-in-Marsh</div>
+      <div class="loc-hours">Mon–Sat 7:30–4:00 · Sun 8:00–4:00</div>
+      <div class="loc-phone">01608 544788</div>
+    </div>
+    <div class="loc-card reveal reveal-delay-1">
+      <div class="loc-name">Northleach</div>
+      <div class="loc-hours">Mon–Sat 8:00–4:00 · Sun 8:00–3:00</div>
+      <div class="loc-phone">01451 544555</div>
+    </div>
+    <div class="loc-card reveal reveal-delay-2">
+      <div class="loc-name">Witney</div>
+      <div class="loc-hours">Mon–Sat 8:00–5:00 · Sun 8:00–4:00</div>
+      <div class="loc-phone">01993 771210</div>
+    </div>
+    <div class="loc-card reveal">
+      <div class="loc-name">Cirencester</div>
+      <div class="loc-hours">Mon–Sun 7:00–5:00 · Sun 8:00–4:00</div>
+      <div class="loc-phone">01285 420444</div>
+    </div>
+    <div class="loc-card reveal reveal-delay-1">
+      <div class="loc-name">Fairford</div>
+      <div class="loc-hours">Mon–Sat 8:00–4:00 · Sun 8:00–2:00</div>
+      <div class="loc-phone">01285 711117</div>
+    </div>
+    <div class="loc-card reveal reveal-delay-2">
+      <div class="loc-name">Lechlade</div>
+      <div class="loc-hours">Mon–Sat 8:00–4:00 · Sun 8:00–3:00</div>
+      <div class="loc-phone">01367 253707</div>
+    </div>
+    <div class="loc-card reveal">
+      <div class="loc-name">Bampton</div>
+      <div class="loc-hours">Mon–Sun 8:00–4:00</div>
+      <div class="loc-phone">01993 680900</div>
+    </div>
+    <div class="loc-card reveal reveal-delay-1">
+      <div class="loc-name">Burford</div>
+      <div class="loc-hours">Mon–Sun 8:00–4:00</div>
+      <div class="loc-phone">01993 822543</div>
+    </div>
+    <div class="loc-card reveal reveal-delay-2">
+      <div class="loc-name">Carterton</div>
+      <div class="loc-hours">Mon–Sat 8:00–4:00</div>
+      <div class="loc-phone">01993 844442</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Come in for a <em>proper coffee</em></h2>
+  <p>No booking needed. Just find your nearest Lynwood &amp; Co, walk through the door and let us take care of the rest. We'd love to see you.</p>
+  <div>
+    <button class="btn-white" onclick="document.getElementById('locations-sec').scrollIntoView({behavior:'smooth'})">Find Your Nearest</button>
+    <button class="btn-outline-w" onclick="window.open('mailto:contact@lynwoodandco.com')">Get in Touch</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Lynwood <span>&amp; Co</span></span>
+      <p>Australian café culture, Cotswolds heart. Serving honest food and brilliant coffee since 2015 across nine towns.</p>
+      <p style="margin-top:1rem; font-size:0.8rem; color:rgba(255,255,255,0.35);">contact@lynwoodandco.com · jobs@lynwoodandco.com</p>
+    </div>
+    <div class="footer-col">
+      <h4>Cafés</h4>
+      <a href="#">Moreton-in-Marsh</a>
+      <a href="#">Northleach</a>
+      <a href="#">Cirencester</a>
+      <a href="#">Burford</a>
+      <a href="#">All Locations</a>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <a href="#">Breakfast &amp; Brunch</a>
+      <a href="#">Lunch</a>
+      <a href="#">Speciality Coffee</a>
+      <a href="#">Cold Drinks</a>
+    </div>
+    <div class="footer-col">
+      <h4>More</h4>
+      <a href="#">Our Story</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Wholesale</a>
+      <a href="#">Jobs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lynwood &amp; Co. All rights reserved.</span>
+    <span class="footer-wdg">Website concept by WDG</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('load', () => { const bg = document.getElementById('heroBg'); if (bg) bg.classList.add('loaded'); });
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+  });
+</script>
+</body>
+</html>
